@@ -1,21 +1,48 @@
-# React + TypeScript + Vite + shadcn/ui
+# Form — Pose-to-VRM tracking
 
-This is a template for a new Vite project with React, TypeScript, and shadcn/ui.
+Full-screen Vite + React app that uses a webcam and MediaPipe Holistic to
+drive a VRM avatar in real time. Pose, face, and hand results stay in the
+browser; the app currently keeps a bounded, in-memory joint-angle log as a
+starting point for future rehabilitation exercise comparison.
 
-## Adding components
+Open `/exercise` for the camera-first exercise session view. It includes
+exercise controls in a translucent panel over the camera feed, a session
+timer, live pose-detection status, and a Three.js body/hand skeleton overlay
+aligned to the mirrored feed. Enable **Hand mouse** to move a page cursor with
+your index fingertip and pinch/release index finger and thumb to click browser
+controls. This virtual pointer is limited to the app page and does not move the
+operating-system cursor. Repetition counting is not implemented yet.
 
-To add components to your app, run the following command:
+## Run locally
 
 ```bash
-npx shadcn@latest add button
+pnpm install
+pnpm dev
 ```
 
-This will place the ui components in the `src/components` directory.
+Open Vite's local URL and allow camera access. Camera access requires
+`localhost` or a secure HTTPS origin. The MediaPipe runtime and its model
+assets are loaded from jsDelivr. Webcam frames are processed locally and are
+not uploaded.
 
-## Using components
+Place a legally licensed VRM avatar at `public/models/avatar.vrm`. The
+`.vrm` file is intentionally git-ignored because avatar assets are large and
+have individual licensing terms.
 
-To use the components in your app, import them as follows:
+## Project layout
 
-```tsx
-import { Button } from "@/components/ui/button"
+- `src/App.tsx` — full-screen view, tracking controls, and shared hot-path refs.
+- `src/components/CameraTracker.tsx` — webcam lifecycle and MediaPipe Holistic.
+- `src/components/ExercisePage.tsx` — camera-first session UI and exercise controls.
+- `src/components/PoseSecondSkin.tsx` — Three.js landmark skeleton overlay.
+- `src/components/AvatarCanvas.tsx` — React Three Fiber canvas and VRM loading.
+- `src/lib/vrm-rig.ts` — maps Kalidokit pose, face, and hand output to VRM bones.
+- `src/lib/motion-log.ts` — bounded joint-angle samples for future DTW work.
+- `src/index.css` — global full-screen styling.
+
+## Checks
+
+```bash
+pnpm build
+pnpm lint
 ```

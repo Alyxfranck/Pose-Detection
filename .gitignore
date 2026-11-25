@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# VRM avatar models are large binary assets with their own licensing terms.
+# The sample model used for local development is fetched separately (see
+# README) and should never be committed; bring your own licensed .vrm file.
+public/models/*.vrm
